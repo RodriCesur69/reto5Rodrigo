@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .cabecera-web { background-color: #4361ee; color: white; padding: 15px 0; }
+        .cabecera-web a { color: white; text-decoration: none; }
+        .btn-redondo { border-radius: 30px; }
+        .tabla-fondos th { background-color: #f1f3f5; border-bottom: 2px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <nav class="cabecera-web shadow-sm mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="fs-4 fw-bold">📍 Mi Aparcamiento</span>
+            <a href="/" class="btn btn-light btn-sm btn-redondo text-dark">Volver al mapa</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h4 class="mb-4 text-secondary">Mis sitios guardados</h4>
+        <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 tabla-fondos">
+                    <thead>
+                        <tr>
+                            <th class="p-3">Día y Hora</th>
+                            <th class="p-3 text-center">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% aparcamientos.forEach((aparca) => { %>
+                            <% const fechaObj = new Date(aparca.fecha); %>
+                            <tr>
+                                <td class="p-3 align-middle"><%= fechaObj.toLocaleString('es-ES') %></td>
+                                <td class="p-3 text-center">
+                                    <a href="https://www.google.com/maps?q=<%= aparca.latitud %>,<%= aparca.longitud %>" target="_blank" class="btn btn-sm btn-outline-primary btn-redondo px-3">
+                                        Ver en Google Maps
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
